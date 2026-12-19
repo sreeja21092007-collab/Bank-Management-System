@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bank-primary: #153B50;
+  --color-bank-primary-hover: #0F2B3B;
+  --color-bank-secondary: #247BA0;
+  --color-bank-accent: #35B88F;
+  --color-bank-bg: #F4F7FA;
+  --color-bank-card: #FFFFFF;
+  --color-bank-text: #172B3A;
+  --color-bank-muted: #5A6E7E;
+  --color-bank-border: #E2E9F0;
+  --color-bank-warning: #E5A93D;
+  --color-bank-error: #DC5555;
+
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-bank-bg);
+    color: var(--color-bank-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes sb-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sb-progress {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes sb-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-sb-fade-up {
+  animation: sb-fade-up 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-sb-scale-in {
+  animation: sb-scale-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-sb-progress {
+  animation: sb-progress 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sb-fade-up,
+  .animate-sb-scale-in,
+  .animate-sb-progress {
+    animation: none;
+  }
+}

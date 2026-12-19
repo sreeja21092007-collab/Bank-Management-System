@@ -1,0 +1,6 @@
+{
+  "name": "SecureBank",
+  "description": "Simple, secure, smart banking management simulation with account registration, deposits, withdrawals, balance enquiries, transaction history, and persistent local JSON storage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
